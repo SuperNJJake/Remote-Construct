@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Viewer - Remote Control</title>
+  <link rel="stylesheet" href="/css/government-form.css">
+</head>
+<body>
+  <div class="form-container">
+    <!-- Video Container - Full Screen -->
+    <div class="video-container">
+      <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+    
+    <!-- Header - Overlay -->
+    <div class="header overlay">
+      <div class="logo-section">
+        <div class="logo">P2P</div>
+        <div class="dept-title">Department of Video<br>Connection Services</div>
+      </div>
+      <div class="form-code">Form 1548-76</div>
+    </div>
+    
+    <!-- Status Display - Overlay -->
+    <div class="status-display overlay" id="statusDisplay">
+      <span class="connection-dot" id="statusDot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+    
+    <!-- Instructions - Bottom Center -->
+    <div class="instructions">
+      Desktop: WASD = Move | IJKL = Camera | Q = Stop
+    </div>
+    
+    <!-- Movement Controls - Left Side -->
+    <div class="control-left">
+      <div class="control-group">
+        <div class="control-label">Movement</div>
+        <div class="control-grid">
+          <button class="control-btn pos-up" data-action="forward" aria-label="Forward">▲</button>
+          <button class="control-btn pos-left" data-action="left" aria-label="Left">◀</button>
+          <button class="control-btn pos-down" data-action="backward" aria-label="Backward">▼</button>
+          <button class="control-btn pos-right" data-action="right" aria-label="Right">▶</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Camera Controls - Right Side -->
+    <div class="control-right">
+      <div class="control-group">
+        <div class="control-label">Camera</div>
+        <div class="control-grid">
+          <button class="control-btn pos-up" data-action="tilt_up" aria-label="Tilt Up">▲</button>
+          <button class="control-btn pos-left" data-action="pan_left" aria-label="Pan Left">◀</button>
+          <button class="control-btn pos-down" data-action="tilt_down" aria-label="Tilt Down">▼</button>
+          <button class="control-btn pos-right" data-action="pan_right" aria-label="Pan Right">▶</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer overlay">
+      <span>Form 1548-76</span>
+      <span>Form 1548-76</span>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/viewer.js"></script>
+</body>
+</html>

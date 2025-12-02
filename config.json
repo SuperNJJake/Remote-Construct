@@ -1,0 +1,82 @@
+{
+  "session": {
+    "secret": "CHANGE-THIS-TO-A-RANDOM-SECRET-KEY-AT-LEAST-32-CHARACTERS",
+    "maxAge": 3600000
+  },
+  "roles": {
+    "admin": {
+      "permissions": ["/dashboard", "/admin", "/manager", "/user"],
+      "description": "Full system access"
+    },
+    "manager": {
+      "permissions": ["/dashboard", "/manager", "/user"],
+      "description": "Manager level access"
+    },
+    "user": {
+      "permissions": ["/dashboard", "/user"],
+      "description": "Basic user access"
+    }
+  },
+  "routes": {
+    "/": {
+      "public": true,
+      "redirect": "/login.html"
+    },
+    "/register": {
+      "method": "POST",
+      "public": true,
+      "handler": "handleRegister"
+    },
+    "/login": {
+      "method": "POST",
+      "public": true,
+      "handler": "handleLogin"
+    },
+    "/dashboard": {
+      "protected": true,
+      "file": "protected-pages/dashboard.html"
+    },
+    "/admin": {
+      "protected": true,
+      "file": "protected-pages/admin.html"
+    },
+    "/manager": {
+      "protected": true,
+      "file": "protected-pages/manager.html"
+    },
+    "/user": {
+      "protected": true,
+      "file": "protected-pages/user.html"
+    },
+    "/logout": {
+      "public": true,
+      "handler": "handleLogout"
+    },
+    "/api/user": {
+      "method": "GET",
+      "requireAuth": true,
+      "handler": "handleUserInfo"
+    },
+    "/api/user/permissions": {
+      "method": "GET",
+      "requireAuth": true,
+      "handler": "handleUserPermissions"
+    },
+    "/api/health": {
+      "public": true,
+      "handler": "handleHealthCheck"
+    }
+  },
+  "objectTypes": [
+    { "type": "note", "icon": "📝", "label": "Note", "color": "#3498db", "defaultContent": "Double click to edit..." },
+    { "type": "task", "icon": "✓", "label": "Task", "color": "#e67e22", "defaultContent": "Double click to edit..." },
+    { "type": "machine", "icon": "⚙️", "label": "Machine", "color": "#9b59b6", "defaultContent": "Double click to edit..." },
+    { "type": "file", "icon": "📄", "label": "File", "color": "#2ecc71", "defaultContent": "Double click to edit..." },
+    { "type": "link", "icon": "🔗", "label": "Link", "color": "#1abc9c", "defaultContent": "https://example.com" },
+    { "type": "image", "icon": "🖼️", "label": "Image", "color": "#f39c12", "defaultContent": "Image URL or description" },
+    { "type": "code", "icon": "💻", "label": "Code", "color": "#34495e", "defaultContent": "console.log(\"Hello\");" },
+    { "type": "calendar", "icon": "📅", "label": "Calendar", "color": "#e74c3c", "defaultContent": "Event details..." },
+    { "type": "contact", "icon": "👤", "label": "Contact", "color": "#16a085", "defaultContent": "Contact info..." },
+    { "type": "database", "icon": "💾", "label": "Database", "color": "#8e44ad", "defaultContent": "Database info..." }
+  ]
+}

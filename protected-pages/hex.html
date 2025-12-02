@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hex Point Navigation</title>
+    <style>
+        /* CSS Variables for consistency */
+        :root {
+            --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+            --color-bg-page: #e8e4df;
+            --color-bg-container: #f5f3f0;
+            --color-bg-card: #faf9f7;
+            --color-bg-elevated: #ffffff;
+            --color-bg-dark: #1a1a1a;
+            --color-border: #9a9490;
+            --color-border-light: #d4d0cc;
+            --color-border-dark: #6b6662;
+            --color-text-primary: #2c2825;
+            --color-text-secondary: #5c5652;
+            --color-text-muted: #8a8480;
+            --color-text-inverse: #f5f3f0;
+            --color-primary: #3d5a80;
+        }
+        
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            font-family: var(--font-mono);
+            background: var(--color-bg-elevated);
+        }
+        
+        /* Hex Container - preserved exactly */
+        .hex-container { 
+            position: relative; 
+            width: 100%; 
+            height: 100vh; 
+            background: var(--color-bg-elevated); 
+            overflow: hidden; 
+            cursor: grab; 
+        }
+        .hex-container:active { cursor: grabbing; }
+        .hex-container.transitioning .hex { 
+            transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                        top 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        
+        /* Hex elements - preserved exactly */
+        .hex { 
+            position: absolute; 
+            z-index: 1; 
+            pointer-events: none;
+        }
+        .hex polygon, .hex circle { pointer-events: auto; }
+        .hex polygon { cursor: pointer; }
+        .hex polygon:hover { filter: brightness(0.95); }
+        .hex .node-group { pointer-events: auto; }
+        .hex circle { pointer-events: auto; }
+        
+        /* Node Info Panel - unified style */
+        #nodeInfo { 
+            position: fixed; 
+            bottom: 20px; 
+            left: 20px; 
+            z-index: 10000; 
+            background: var(--color-bg-container); 
+            padding: 15px; 
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2); 
+            min-width: 200px; 
+            display: none; 
+            border: 2px solid var(--color-border-dark); 
+        }
+        #nodeInfo h4 { 
+            margin: 0 0 10px; 
+            color: var(--color-text-primary); 
+            font-size: 0.8em; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        #nodeInfo p { 
+            margin: 5px 0; 
+            color: var(--color-text-secondary); 
+            font-size: 0.8em; 
+        }
+        
+        /* Nav Links - unified style */
+        .nav-links { 
+            position: fixed; 
+            top: 12px; 
+            right: 12px; 
+            z-index: 1000; 
+            display: flex; 
+            gap: 8px; 
+        }
+        .nav-links a { 
+            padding: 8px 14px; 
+            background: var(--color-bg-dark); 
+            text-decoration: none; 
+            color: var(--color-text-inverse); 
+            font-size: 0.8em; 
+            border: 2px solid var(--color-bg-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            transition: all 0.15s ease;
+        }
+        .nav-links a:hover { 
+            background: var(--color-bg-container); 
+            color: var(--color-text-primary); 
+            border-color: var(--color-border-dark);
+        }
+        
+        /* Search Bar - unified style */
+        .search-bar { 
+            position: fixed; 
+            top: 12px; 
+            left: 12px; 
+            z-index: 1000; 
+            background: var(--color-bg-container); 
+            padding: 8px 12px; 
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2); 
+            border: 2px solid var(--color-border-dark); 
+        }
+        .search-bar form { display: flex; gap: 8px; }
+        .search-bar input { 
+            flex: 1; 
+            padding: 8px 10px; 
+            border: 2px solid var(--color-border); 
+            background: var(--color-bg-elevated);
+            font-size: 0.85em; 
+            font-family: var(--font-mono);
+            min-width: 200px; 
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+        .search-bar button { 
+            padding: 8px 14px; 
+            border: 2px solid var(--color-border-dark); 
+            background: var(--color-bg-container); 
+            color: var(--color-text-secondary); 
+            font-size: 0.8em; 
+            font-family: var(--font-mono);
+            cursor: pointer; 
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+            transition: all 0.15s ease;
+        }
+        .search-bar button:hover { 
+            background: var(--color-border-dark); 
+            color: var(--color-text-inverse);
+        }
+        
+        /* Placement Ghost - preserved with unified colors */
+        .placement-ghost { 
+            position: fixed; 
+            pointer-events: none; 
+            border-radius: 50%; 
+            background: rgba(61, 90, 128, 0.12); 
+            border: 2px solid var(--color-primary); 
+            transform: translate(-50%, -50%); 
+            z-index: 1200; 
+            display: none; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+        }
+        .placement-ghost.show { display: block; }
+        
+        /* Placement Mode Banner - unified style */
+        #placementMode { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            background: var(--color-bg-dark); 
+            color: var(--color-text-inverse); 
+            padding: 16px; 
+            z-index: 2000; 
+            border-bottom: 2px solid var(--color-border-dark);
+        }
+        .placement-info { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            font-size: 0.85em; 
+        }
+        .placement-info strong {
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .placement-controls button { 
+            padding: 8px 16px; 
+            background: var(--color-bg-container); 
+            color: var(--color-text-primary); 
+            border: 2px solid var(--color-border); 
+            font-family: var(--font-mono);
+            cursor: pointer; 
+            font-weight: 500; 
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+            transition: all 0.15s ease;
+        }
+        .placement-controls button:hover { 
+            background: var(--color-border-dark); 
+            color: var(--color-text-inverse);
+        }
+        
+        /* Hidden placement preview - preserved for JS */
+        .placement-preview { display: none !important; }
+        
+        /* Hidden elements - preserved for JS */
+        #navigation, .legend, .zoom-label { display: none; }
+    </style>
+</head>
+<body>
+    <div id="navigation">
+        <div class="zoom-label" id="zoomLabel">100%</div>
+    </div>
+    
+    <div class="search-bar">
+        <form id="nodeSearchForm">
+            <input type="text" id="nodeSearchInput" placeholder="Search nodes by title or ring-hex-point" autocomplete="off">
+            <button type="submit">Go</button>
+        </form>
+    </div>
+    
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+    </div>
+    
+    <div id="placementGhost" class="placement-ghost"></div>
+    
+    <div id="nodeInfo">
+        <h4>Node Information</h4>
+        <p id="infoTitle">Title: -</p>
+        <p id="infoRing">Ring: -</p>
+        <p id="infoHexId">Hex ID: -</p>
+        <p id="infoPoint">Point: -</p>
+        <p id="infoOwner">Owner: -</p>
+    </div>
+    
+    <div id="placementMode">
+        <div class="placement-info">
+            <div><strong>Node Placement Mode</strong> - Click on a hexagon, then click on a position (0-5) to place your node</div>
+            <div class="placement-controls">
+                <button id="placementModeCancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden placement preview panel -->
+    <div class="placement-preview" id="placementPreview">
+        <div class="preview-hex" id="previewHex">No hex selected</div>
+        <div class="preview-points" id="previewPoints"></div>
+        <div class="preview-actions">
+            <button class="confirm-btn" id="confirmPlacementBtn" disabled>Confirm</button>
+            <button class="cancel-btn" id="placementPreviewCancelBtn">Cancel</button>
+        </div>
+    </div>
+    
+    <div class="hex-container" id="hexContainer"></div>
+    
+    <script src="./js/hex.js"></script>
+</body>
+</html>

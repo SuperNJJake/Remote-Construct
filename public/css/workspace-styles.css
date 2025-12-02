@@ -1,0 +1,77 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; overflow: hidden; height: 100vh; color: #333; }
+
+.header { position: fixed; top: 0; left: 200px; right: 0; height: 60px; background: #fff; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; justify-content: space-between; padding: 0 25px; z-index: 5; }
+.header-title { font-weight: 600; font-size: 1.1em; display: flex; align-items: center; gap: 8px; }
+.header-links a { color: #666; text-decoration: none; margin-left: 20px; font-size: 0.9em; }
+.header-links a:hover { color: #000; }
+.edit-title-btn { border: none; background: transparent; cursor: pointer; padding: 4px; border-radius: 4px; font-size: 1em; color: #666; }
+.edit-title-btn:hover:not(:disabled) { color: #000; background: #f0f0f0; }
+.edit-title-btn:disabled { opacity: 0.5; cursor: wait; }
+
+.sidebar { width: 200px; background: #000; position: fixed; left: 0; top: 0; bottom: 0; padding: 20px 0; z-index: 10; overflow-y: auto; }
+.sidebar-header { padding: 0 20px 20px; border-bottom: 1px solid #333; margin-bottom: 15px; }
+.sidebar-header h2 { color: #fff; font-size: 1em; margin-bottom: 5px; }
+.sidebar-header p { color: #999; font-size: 0.8em; }
+.sidebar-section { padding: 10px 20px; }
+.sidebar-section h3 { color: #999; font-size: 0.75em; text-transform: uppercase; margin-bottom: 10px; }
+.sidebar-item { padding: 10px 15px; color: #fff; cursor: pointer; border-radius: 4px; margin-bottom: 5px; font-size: 0.9em; transition: background 0.2s; }
+.sidebar-item:hover { background: #333; }
+
+.permissions-display { padding: 15px 20px; border-top: 1px solid #333; margin-top: 15px; }
+.permissions-display h3 { color: #999; font-size: 0.75em; text-transform: uppercase; margin-bottom: 10px; }
+.perm-badge { display: inline-block; padding: 3px 8px; background: #000; color: white; border-radius: 3px; font-size: 0.7em; margin: 2px; }
+.perm-badge.disabled { background: #ccc; }
+
+.workspace { margin: 60px 0 0 200px; height: calc(100vh - 60px); overflow: auto; }
+.canvas { max-width: 1200px; margin: 40px auto; min-height: 2000px; padding: 60px 80px; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); position: relative; }
+.lines { position: absolute; inset: 0; background: repeating-linear-gradient(transparent, transparent 39px, #e8e8e8 39px, #e8e8e8 40px); opacity: 0.6; pointer-events: none; }
+
+.element-wrapper { position: absolute; min-width: 200px; min-height: 120px; background: #fff; border-radius: 4px; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); cursor: move; user-select: none; transition: box-shadow 0.2s, border-color 0.2s; overflow: hidden; }
+.element-wrapper:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.element-wrapper.dragging { opacity: 0.8; z-index: 1000; cursor: grabbing !important; }
+.element-wrapper.selected { border: 2px solid #2196F3; box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2); }
+.element-wrapper[data-editing="true"] { cursor: default; }
+.element-wrapper[id^="redaction-zone"].redacting { background: #000; border: none; box-shadow: none; }
+.element-wrapper[id^="redaction-zone"].redacting:hover { box-shadow: none; }
+
+.selection-box { position: absolute; border: 2px dashed #2196F3; background: rgba(33, 150, 243, 0.1); pointer-events: none; z-index: 9999; }
+.resize-handle { position: absolute; bottom: 4px; right: 4px; width: 16px; height: 16px; cursor: nwse-resize; opacity: 0.5; z-index: 10; }
+.resize-handle::after { content: '⋰'; position: absolute; bottom: 0; right: 0; font-size: 14px; color: #666; }
+.resize-handle:hover { opacity: 1; }
+
+.visibility-badge { position: absolute; bottom: 8px; left: 8px; font-size: 10px; padding: 3px 8px; border-radius: 3px; background: #4CAF50; color: white; z-index: 5; }
+.visibility-badge.private { background: #999; }
+.visibility-badge.role-based { background: #FF9800; }
+.settings-icon { position: absolute; bottom: 8px; right: 28px; font-size: 14px; padding: 4px 8px; cursor: pointer; opacity: 0.6; z-index: 5; background: rgba(255,255,255,0.9); border-radius: 3px; }
+.settings-icon:hover { opacity: 1; }
+
+.add-btn { position: fixed; bottom: 30px; right: 30px; width: 56px; height: 56px; border-radius: 50%; background: #000; color: #fff; border: none; font-size: 28px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 100; transition: transform 0.2s; }
+.add-btn:hover { transform: scale(1.1); }
+.add-btn:disabled { background: #95a5a6; cursor: not-allowed; transform: none; }
+
+.menu { position: fixed; bottom: 100px; right: 30px; background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 8px 24px rgba(0,0,0,0.15); padding: 8px; display: none; z-index: 99; min-width: 200px; max-height: 400px; overflow-y: auto; }
+.menu.show { display: block; }
+.menu-item { padding: 12px 16px; cursor: pointer; border-radius: 4px; transition: background 0.15s; display: flex; align-items: center; gap: 8px; }
+.menu-item:hover { background: #f5f5f5; }
+.loading { text-align: center; padding: 40px; color: #999; }
+
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center; }
+.modal.active { display: flex; }
+.modal-content { background: white; padding: 25px; border-radius: 8px; max-width: 400px; width: 90%; max-height: 80vh; overflow-y: auto; }
+.modal-content h3 { margin: 0 0 20px; font-size: 18px; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 14px; }
+.form-group select, .form-group input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+.checkbox-group { max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 10px; }
+.checkbox-group label { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-weight: normal; cursor: pointer; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.btn-primary { background: #000; color: white; }
+.btn-secondary { background: #ccc; color: #000; }
+.btn:hover { opacity: 0.9; }
+
+.save-indicator { position: fixed; bottom: 100px; left: 220px; padding: 8px 16px; background: #4CAF50; color: white; border-radius: 4px; font-size: 12px; opacity: 0; transition: opacity 0.3s; z-index: 100; }
+.save-indicator.show { opacity: 1; }
+.save-indicator.saving { background: #FF9800; }
+.save-indicator.error { background: #f44336; }

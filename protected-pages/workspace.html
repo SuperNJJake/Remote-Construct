@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node Workspace</title>
+    <link rel="stylesheet" href="./css/workspace-styles.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header"><h2 id="nodeTitle">Loading...</h2><p id="nodeLocation">-</p></div>
+        <div class="sidebar-section">
+            <h3>Navigation</h3>
+            <div class="sidebar-item" data-nav="/hex">🗺️ World Map</div>
+            <div class="sidebar-item" data-nav="/dashboard">📊 Dashboard</div>
+        </div>
+        <div class="sidebar-section">
+            <h3>Node Info</h3>
+            <div class="sidebar-item" id="ownerInfo">Owner: -</div>
+            <div class="sidebar-item" id="roleInfo">Your Role: -</div>
+        </div>
+        <div class="permissions-display"><h3>Your Permissions</h3><div id="permsList"></div></div>
+    </div>
+
+    <div class="header">
+        <div class="header-title"><span id="headerTitle">Node Workspace</span><button type="button" class="edit-title-btn" id="editTitleBtn" hidden aria-label="Rename workspace title">✏️</button></div>
+        <div class="header-links"><a href="/hex">Map</a><a href="/dashboard">Dashboard</a><a href="/logout">Logout</a></div>
+    </div>
+
+    <div class="workspace" id="ws">
+        <div class="canvas" id="canvas"><div class="lines"></div><div class="loading">Loading...</div></div>
+    </div>
+
+    <button class="add-btn" id="addBtn" disabled>+</button>
+    <div class="menu" id="menu"><div id="menuItems"></div></div>
+
+    <div id="visibilityModal" class="modal">
+        <div class="modal-content">
+            <h3>Element Visibility</h3>
+            <form id="visibilityForm">
+                <div class="form-group">
+                    <label>Visibility</label>
+                    <select id="visibilityType">
+                        <option value="public">Public - Everyone can see</option>
+                        <option value="private">Private - Only owner/admins</option>
+                        <option value="role-based">Role-Based - Select roles</option>
+                    </select>
+                </div>
+                <div class="form-group" id="rolesGroup" style="display:none">
+                    <label>Visible to Roles</label>
+                    <div class="checkbox-group" id="rolesCheckboxes"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelVisibilityBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="save-indicator" id="saveIndicator">Saved</div>
+
+    <script src="./js//elements.js"></script>
+    <script src="./js/workspace-script.js"></script>
+</body>
+</html>

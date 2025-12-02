@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Host - Remote Control</title>
+  <style>
+    /* Government Form Style - Integrated CSS */
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Courier New', monospace; background: #e8e8e8; height: 100vh; overflow: hidden; padding: 3px; }
+    .form-container { width: 100%; height: 100%; background: #f5f5f5; border: 2px solid #999; position: relative; overflow: hidden; }
+    .video-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 1; }
+    video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; z-index: 100; }
+    .header.overlay { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(245,245,245,0.95); padding: 6px 10px; border: 2px solid #999; }
+    .logo-section { display: flex; align-items: center; gap: 8px; }
+    .logo { border: 2px solid #666; display: flex; align-items: center; justify-content: center; color: #4a9eff; font-weight: bold; width: 28px; height: 28px; font-size: 0.6em; }
+    .dept-title { color: #666; font-size: 0.6em; line-height: 1.2; }
+    .form-code { color: #999; font-size: 0.55em; text-align: right; }
+    .status-display { display: inline-block; padding: 5px 10px; background: rgba(245,245,245,0.95); border: 2px solid #666; font-size: 0.65em; color: #666; }
+    .status-display.overlay { position: absolute; top: 55px; left: 50%; transform: translateX(-50%); z-index: 100; }
+    .viewer-count { position: absolute; top: 95px; left: 50%; transform: translateX(-50%); z-index: 100; display: inline-block; padding: 4px 10px; background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.3); font-size: 0.6em; color: #f5f5f5; }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 50px; z-index: 100; position: absolute; top: 150px; left: 50%; transform: translateX(-50%); width: 220px; }
+    .options input[type="text"] { padding: 6px 8px; font-family: 'Courier New', monospace; font-size: 0.7em; border: 2px solid #666; background: rgba(245,245,245,0.95); color: #333; }
+    .form-button { display: inline-block; padding: 8px 20px; border: 2px solid #666; background: rgba(245,245,245,0.95); text-align: center; text-decoration: none; color: #666; font-size: 0.7em; font-family: 'Courier New', monospace; cursor: pointer; transition: all 0.2s; box-shadow: 2px 2px 0px rgba(0,0,0,0.3); }
+    .form-button:hover { background: #666; color: white; }
+    .back-button { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); z-index: 100; }
+    .footer.overlay { position: absolute; bottom: 8px; left: 15px; right: 15px; display: flex; justify-content: space-between; font-size: 0.65em; color: rgba(255,255,255,0.5); pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+
+    <!-- Video Container -->
+    <div class="video-container">
+      <video id="localVideo" autoplay muted playsinline></video>
+    </div>
+
+    <!-- Header Overlay -->
+    <div class="header overlay">
+      <div class="logo-section">
+        <div class="logo">P2P</div>
+        <div class="dept-title">Department of Video<br>Connection Services</div>
+      </div>
+      <div class="form-code">Form 1548-77</div>
+    </div>
+
+    <!-- Status Display -->
+    <div class="status-display overlay active" id="statusDisplay">
+      <span id="statusText">Not broadcasting</span>
+    </div>
+
+    <!-- Viewer Count -->
+    <div class="viewer-count">
+      Viewers connected: <span id="viewerCount">0</span>
+    </div>
+
+    <!-- Machine Controls -->
+    <div class="options">
+      <input type="text" id="machineIDInput" placeholder="Enter Machine ID" />
+      <button class="form-button" id="startStreamBtn">Start Stream</button>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-button">
+      <a href="/" class="form-button">End Broadcast & Return to Menu</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer overlay">
+      <span>Form 1548-77</span>
+      <span>Form 1548-77</span>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

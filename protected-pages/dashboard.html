@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HexWorld</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HexWorld Dashboard</h1>
+            <div class="user-info">
+                Welcome, <span id="username">Loading...</span>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="overview">Overview</button>
+            <button class="tab" data-tab="nodes">My Nodes</button>
+            <button class="tab" data-tab="orgs">Organizations</button>
+        </nav>
+
+        <div class="content">
+            <div id="overviewTab" class="tab-content active">
+                <div class="section-header"><h2>Quick Access</h2></div>
+                <div class="grid">
+                    <div class="card">
+                        <h3>World Map</h3>
+                        <p>Explore the shared hex grid and discover nodes.</p>
+                        <a href="/hex" class="btn btn-primary">Open Map</a>
+                    </div>
+                    <div class="card">
+                        <h3>Create Node</h3>
+                        <p id="nodeCountText">You have 0 nodes on the map.</p>
+                        <button class="btn btn-primary" id="createNodeBtn">Create Node</button>
+                    </div>
+                    <div class="card">
+                        <h3>Organizations</h3>
+                        <p id="orgCountText">You are part of 0 organizations.</p>
+                        <button class="btn btn-primary" id="viewOrgsBtn">View Organizations</button>
+                    </div>
+                </div>
+                
+                <div class="section-header" style="margin-top: 40px;">
+                    <h2>Available Machines</h2>
+                </div>
+                <div id="machinesList" class="machine-grid">
+                    <div class="no-machines">Loading machines...</div>
+                </div>
+            </div>
+
+            <div id="nodesTab" class="tab-content">
+                <div class="section-header">
+                    <h2>My Nodes</h2>
+                    <button class="btn btn-primary" id="createNodeBtn2">Create Node</button>
+                </div>
+                <div id="nodesList">
+                    <div class="card"><p class="color-muted">Loading nodes...</p></div>
+                </div>
+            </div>
+
+            <div id="orgsTab" class="tab-content">
+                <div class="section-header">
+                    <h2>Organizations</h2>
+                    <button class="btn btn-primary" id="createOrgBtn">Create Organization</button>
+                </div>
+                <div id="orgsList">
+                    <div class="card"><p class="color-muted">Loading organizations...</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Organization Modal -->
+    <div id="createOrgModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Organization</h2>
+                <button class="btn-close" id="closeOrgModalBtn">&times;</button>
+            </div>
+            <form id="createOrgForm">
+                <div class="form-group">
+                    <label for="orgName">Organization Name</label>
+                    <input type="text" id="orgName" required placeholder="Enter organization name">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelOrgBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Socket.IO - REQUIRED for machine streaming -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="/css/government-form.css">
+</head>
+<body>
+  <div class="form-container scrollable">
+    <div class="header static">
+      <div class="logo-section">
+        <div class="logo">ADM</div>
+        <div class="dept-title">Machine & User Management</div>
+      </div>
+      <div class="form-code">Form 9001-M</div>
+    </div>
+
+    <!-- Section Selector -->
+    <div class="options">
+      <label for="sectionSelect">View Section:</label>
+      <select id="sectionSelect" class="form-button">
+        <option value="machines">Machines</option>
+        <option value="users">Users</option>
+      </select>
+    </div>
+
+    <!-- Machines Section -->
+    <div id="machines-section">
+      <div class="main-title">Machine Management</div>
+      <div class="options">
+        <input type="text" id="machineIDInput" placeholder="Machine ID">
+        <input type="text" id="machineNameInput" placeholder="Machine Name">
+        <input type="text" id="machineTypeInput" placeholder="Machine Type">
+        <input type="text" id="machineLocationInput" placeholder="Location">
+        <label><input type="checkbox" id="machineRunningInput"> Running</label>
+        <label><input type="checkbox" id="machineStreamInput"> Stream Active</label>
+        <input type="number" id="machineViewersInput" placeholder="Viewers" min="0">
+        <button class="form-button" id="addMachineBtn">Add / Update Machine</button>
+      </div>
+      <div class="machine-section-title">Current Machines</div>
+      <div id="machinesList" class="machine-grid"></div>
+    </div>
+
+    <!-- Users Section -->
+    <div id="users-section" style="display:none;">
+      <div class="main-title">User Management</div>
+      <div class="options">
+        <input type="text" id="removeUserID" placeholder="Remove User by ID">
+        <button class="form-button" id="removeUserBtn">Remove User</button>
+      </div>
+      <div id="usersList" class="machine-grid"></div>
+    </div>
+
+    <div class="back-link">
+      <a href="/" class="form-button back-btn">← Return to Main Menu</a>
+    </div>
+
+    <div class="footer static">
+      <span>Form 9001-M</span>
+      <span>Admin Panel</span>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
